@@ -10,7 +10,7 @@ tags:
 ## 相關文章
 
 - [[devsecops/DevSecOps 架構（一）|DevSecOps 架構（一）]]
-- [[devsecops/CICD 流程|CI/CD 流程：從開發到正式環境]]
+- [[devsecops/CICD 流程|CI／CD 流程：從開發到正式環境]]
 - [[devsecops/DevSecOps 工具整理|DevSecOps 工具整理]]
 - [[devsecops/Git 指令實作紀錄|Git 指令實作紀錄：把部落格推上 GitHub]]
 

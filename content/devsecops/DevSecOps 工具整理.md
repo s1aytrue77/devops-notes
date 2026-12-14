@@ -32,5 +32,5 @@ draft: false
 
 ## 相關
 
-- [[devsecops/CICD 流程|CI/CD 流程：從開發到正式環境]]
+- [[devsecops/CICD 流程|CI／CD 流程：從開發到正式環境]]
 - 我的部落格用的是 GitHub + GitHub Actions，見 [[關於/寫作流程|寫作流程]]
