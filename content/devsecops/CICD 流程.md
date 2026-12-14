@@ -5,7 +5,7 @@ tags:
   - DevSecOps
   - CICD
   - 網工班
-draft: true
+draft: false
 ---
 
 ## 流程圖

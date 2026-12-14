@@ -5,7 +5,7 @@ tags:
   - DevSecOps
   - CICD
   - 工具
-draft: true
+draft: false
 ---
 
 ## 工具一覽

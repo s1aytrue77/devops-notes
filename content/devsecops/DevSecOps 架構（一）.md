@@ -5,7 +5,7 @@ tags:
   - DevSecOps
   - Git
   - 網工班
-draft: true
+draft: false
 ---
 
 ## 今天學了什麼

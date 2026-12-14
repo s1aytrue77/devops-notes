@@ -5,7 +5,7 @@ tags:
   - DevSecOps
   - Git
   - 網工班
-draft: true
+draft: false
 ---
 
 照課堂白板「主題二：Git 使用指令概念」的步驟，把 DevOps 資料夾推到 GitHub。
