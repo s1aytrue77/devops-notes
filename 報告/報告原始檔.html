@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>DevSecOps 架構與個人部落格實作</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  body { font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif; color: #1f2328; font-size: 11pt; line-height: 1.7; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; }
+  h2 { font-size: 15pt; border-bottom: 2px solid #2f6f9f; padding-bottom: 2px; margin-top: 9mm; color: #1d4e75; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 5mm 0 2mm; break-after: avoid; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+  .cover .sub { font-size: 14pt; color: #444; }
+  .cover .meta { margin-top: 18mm; font-size: 12pt; color: #333; line-height: 2; }
+  table { border-collapse: collapse; width: 100%; margin: 3mm 0; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #c8d1da; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eaf1f7; }
+  code, pre { font-family: Consolas, "Microsoft JhengHei", monospace; } code { background: #f1f3f5; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+  pre.cmd { background: #f6f8fa; border: 1px solid #d0d7de; padding: 6px 10px; font-size: 9.5pt; }
+  .diagram { text-align: center; margin: 3mm 0; break-inside: avoid; }
+  .diagram svg { max-width: 100% !important; max-height: 125mm; height: auto; } .diagram + .cap { break-before: avoid; }
+  .cap { text-align: center; font-size: 9.5pt; color: #555; margin-top: -1mm; }
+  .page-break { break-before: page; }
+  ol li, ul li { margin: 1mm 0; }
+  .toc li { margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>DevSecOps 架構與個人部落格實作</h1>
+  <div class="sub">透過搭建學習歷程部落格，學習 Git 與 CI/CD</div>
+  <div class="meta">網工班 學習報告<br>報告人：CKC102_林聖博<br>日期：2026 年 12 月 14 日</div>
+</section>
+
+<h2>目錄</h2>
+<ol class="toc">
+  <li>報告目的與實作方法</li>
+  <li>CI/CD 流程：從開發到正式環境</li>
+  <li>DevSecOps 工具整理</li>
+  <li>實作：我的學習歷程部落格架構</li>
+  <li>寫作與發布流程</li>
+  <li>目前進度與下一步</li>
+</ol>
+
+<h2>1. 報告目的與實作方法</h2>
+<p>本次課程以「DevSecOps 架構」為主題，透過搭建個人部落格來學習 Git 的使用。部落格從撰寫文章到網站上線的過程，本身就是一條完整的 CI/CD 流程，因此可以邊做邊理解 DevSecOps 的概念。</p>
+<h3>實作分三個階段</h3>
+<ol>
+  <li><b>整體框架的說明</b>：先了解從寫文章到網站上線，中間經過哪些工具。</li>
+  <li><b>請 AI 下指導棋，自己實際操作一次</b>：AI 說明步驟，我自己動手做，例如在 Obsidian 審查文章。</li>
+  <li><b>請 AI 自主工作，生成文件，人類監督</b>：讓 AI 直接產出文件與設定，我負責檢查並決定是否發布。</li>
+</ol>
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+    A["① 框架說明"] --> B["② AI 指導 自己操作"] --> C["③ AI 自主工作 人類監督"]
+</pre></div>
+<div class="cap">圖 1　實作的三個階段</div>
+
+<h2 class="page-break">2. CI/CD 流程：從開發到正式環境</h2>
+<div class="diagram"><pre class="mermaid">
+flowchart TB
+    A["開發環境"] --> B["撰寫程式碼 Code"]
+    B --> C[("版本儲存庫 Repository")]
+    C --> D["建置＋測試 Build + Test"]
+    D --> E["產生部署產物 Artifact"]
+    E --> F["部署 Deployment"]
+    F --> G["正式環境 PROD"]
+</pre></div>
+<div class="cap">圖 2　CI/CD 流程</div>
+
+<h3>各階段說明</h3>
+<table>
+  <tr><th>階段</th><th>英文</th><th>說明</th></tr>
+  <tr><td>開發環境</td><td>Development Environment</td><td>寫程式的地方，可以是自己的電腦或雲端（如 GitHub Codespaces）</td></tr>
+  <tr><td>撰寫程式碼</td><td>Code</td><td>開發功能、修正錯誤</td></tr>
+  <tr><td>版本儲存庫</td><td>Repository</td><td>用 Git 保存程式碼與每次修改的歷史，例如 GitHub、GitLab</td></tr>
+  <tr><td>建置＋測試</td><td>Build + Test</td><td>自動編譯程式並執行測試，確認沒有壞掉（CI）</td></tr>
+  <tr><td>產生部署產物</td><td>Artifact</td><td>建置完成、可直接部署的成品，例如網站檔案、容器映像檔</td></tr>
+  <tr><td>部署</td><td>Deployment</td><td>把產物放到伺服器上（CD）</td></tr>
+  <tr><td>正式環境</td><td>PROD</td><td>使用者實際使用的環境</td></tr>
+</table>
+
+<h3>對照我的部落格</h3>
+<table>
+  <tr><th>CI/CD 階段</th><th>部落格裡對應的是</th></tr>
+  <tr><td>開發環境</td><td>自己的電腦 + Obsidian</td></tr>
+  <tr><td>撰寫程式碼</td><td>撰寫 Markdown 文章</td></tr>
+  <tr><td>版本儲存庫</td><td>GitHub Repository</td></tr>
+  <tr><td>建置＋測試</td><td>GitHub Actions 執行 Quartz build</td></tr>
+  <tr><td>產生部署產物</td><td><code>public/</code> 資料夾裡的 HTML</td></tr>
+  <tr><td>部署 → 正式環境</td><td>GitHub Pages 網站</td></tr>
+</table>
+
+<h2>3. DevSecOps 工具整理</h2>
+<table>
+  <tr><th>工具</th><th>用途</th><th>對應的 CI/CD 階段</th></tr>
+  <tr><td>GitHub Codespaces</td><td>雲端開發</td><td>開發環境</td></tr>
+  <tr><td>GitHub</td><td>儲存程式碼</td><td>版本儲存庫</td></tr>
+  <tr><td>GitLab</td><td>儲存程式碼、CI/CD</td><td>版本儲存庫、建置＋測試、部署</td></tr>
+  <tr><td>GitHub Actions</td><td>CI/CD 自動化</td><td>建置＋測試、部署</td></tr>
+  <tr><td>CircleCI</td><td>CI/CD 自動化</td><td>建置＋測試、部署</td></tr>
+  <tr><td>Jenkins</td><td>CI/CD 自動化</td><td>建置＋測試、部署</td></tr>
+  <tr><td>Docker Hub</td><td>儲存容器映像檔</td><td>部署產物</td></tr>
+  <tr><td>Docker Registry</td><td>容器映像檔儲存服務</td><td>部署產物</td></tr>
+  <tr><td>Ansible</td><td>自動化配置與部署</td><td>部署</td></tr>
+</table>
+<h3>依用途分類</h3>
+<ul>
+  <li><b>寫程式</b>：GitHub Codespaces</li>
+  <li><b>存程式碼</b>：GitHub、GitLab</li>
+  <li><b>CI/CD 自動化</b>：GitHub Actions、CircleCI、Jenkins、GitLab</li>
+  <li><b>存容器映像檔</b>：Docker Hub、Docker Registry</li>
+  <li><b>設定與部署伺服器</b>：Ansible</li>
+</ul>
+
+<h2 class="page-break">4. 實作：我的學習歷程部落格架構</h2>
+<p>部落格的目標是讓我專心寫文章，其餘整理、轉檔、發布都交給工具自動完成。</p>
+<table>
+  <tr><th>角色</th><th>使用工具</th><th>說明</th></tr>
+  <tr><td>撰寫與審查</td><td>Obsidian</td><td>本機 Markdown 編輯器，支援標籤、雙向連結與關聯圖</td></tr>
+  <tr><td>知識整理</td><td>LLM Wiki（Claude）</td><td>依照 <code>CLAUDE.md</code> 的規則加標籤、分類到主題頁、建立互相引用的連結</td></tr>
+  <tr><td>轉成網頁</td><td>Quartz v4</td><td>把 Markdown 轉成 HTML 靜態網站，保留標籤、反向連結與知識圖譜</td></tr>
+  <tr><td>版本控制</td><td>Git + GitHub</td><td>保存所有文章與修改歷史</td></tr>
+  <tr><td>自動建置部署</td><td>GitHub Actions</td><td>每次 push 後自動執行 Quartz build</td></tr>
+  <tr><td>網頁呈現</td><td>GitHub Pages</td><td>免費托管靜態網站</td></tr>
+</table>
+<h3>資料夾結構</h3>
+<table>
+  <tr><th>位置</th><th>用途</th></tr>
+  <tr><td><code>content/</code></td><td>Obsidian vault，也是網站內容來源</td></tr>
+  <tr><td><code>content/文章/</code>、<code>content/devsecops/</code></td><td>我寫的文章，依課程分類</td></tr>
+  <tr><td><code>content/主題/</code></td><td>主題頁，由 LLM 維護，把同主題的文章串起來</td></tr>
+  <tr><td><code>content/templates/</code></td><td>新文章範本（不會發布）</td></tr>
+  <tr><td><code>CLAUDE.md</code></td><td>給 LLM 的整理規則</td></tr>
+  <tr><td><code>.github/workflows/deploy.yml</code></td><td>GitHub Actions 自動部署設定</td></tr>
+</table>
+<h3>LLM Wiki 的規則重點</h3>
+<ul>
+  <li>AI 只整理（標籤、分類、連結、整理紀錄），不改寫我寫的內文。</li>
+  <li>新文章預設為草稿（<code>draft: true</code>），是否發布由我決定。</li>
+  <li>不寫入任何密碼、AWS 金鑰、私人 IP；發現時提醒我移除（DevSecOps 中的「Sec」）。</li>
+</ul>
+
+<h2 class="page-break">5. 寫作與發布流程</h2>
+<div class="diagram"><pre class="mermaid">
+flowchart TB
+    A["① 文章／筆記"] --> L["② LLM Wiki（AI 協助）：加標籤・分類・互相引用"]
+    L --> E["③ Obsidian 人工審查、修改"]
+    E --> F{"可以發布？"}
+    F -- 還要改 --> E
+    F -- 可以 --> G[("④ 推送到 GitHub 儲存庫 Repository")]
+    G --> I["GitHub Actions：Quartz 轉成 HTML"]
+    I --> J["⑤ GitHub Pages 網頁呈現"]</pre></div>
+<div class="cap">圖 3　從文章到網頁（依課堂白板整理）</div>
+
+<div class="diagram"><pre class="mermaid">
+flowchart LR
+    P["PDF／講義"] --> AI(("AI 解析"))
+    AI --> T["標籤"]
+    AI --> N["知識節點"]
+    T & N --> W["網頁"]
+</pre></div>
+<div class="cap">圖 4　延伸：PDF 經 AI 解析成網頁內容</div>
+
+<h3>流程表</h3>
+<table>
+  <tr><th>步驟</th><th>在哪裡做</th><th>誰做</th><th>做什麼</th><th>產出</th></tr>
+  <tr><td>① 撰寫</td><td>Obsidian</td><td>我</td><td>用文章範本新增文章，預設 <code>draft: true</code></td><td>Markdown 文章</td></tr>
+  <tr><td>② LLM Wiki 整理</td><td>Claude</td><td>AI</td><td>依 <code>CLAUDE.md</code> 加標籤、更新主題頁、補連結、寫整理紀錄</td><td>標籤、主題頁、整理紀錄</td></tr>
+  <tr><td>③ 審查修改</td><td>Obsidian＋本機預覽</td><td>我</td><td>檢查內容、連結與敏感資料，沒問題就取消 draft</td><td>定稿文章</td></tr>
+  <tr><td>④ 推送</td><td>PowerShell（git）</td><td>我</td><td><code>git add</code>、<code>git commit</code>、<code>git push</code></td><td>GitHub 儲存庫更新</td></tr>
+  <tr><td>⑤ 網頁呈現</td><td>GitHub Actions＋Pages</td><td>自動</td><td>Quartz 把 Markdown 轉成 HTML 並發布</td><td>公開網站</td></tr>
+</table>
+<h3>推送指令</h3>
+<pre class="cmd">git add .
+git commit -m "新增文章：DevSecOps 架構"
+git push</pre>
+
+<h2>6. 目前進度與下一步</h2>
+<table>
+  <tr><th>項目</th><th>狀態</th></tr>
+  <tr><td>安裝 Node.js、Git、Obsidian</td><td>完成</td></tr>
+  <tr><td>Quartz 框架、資料夾結構、LLM Wiki 規則</td><td>完成</td></tr>
+  <tr><td>本機預覽網站（localhost:8080）</td><td>完成</td></tr>
+  <tr><td>DevSecOps 三篇筆記</td><td>完成，審查中</td></tr>
+  <tr><td>建立 GitHub Repository 並 push</td><td>下一步</td></tr>
+  <tr><td>啟用 GitHub Pages 正式上線</td><td>下一步</td></tr>
+</table>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: false, theme: "neutral", fontFamily: "Microsoft JhengHei", flowchart: { htmlLabels: true } });
+  let i = 0;
+  for (const el of document.querySelectorAll("pre.mermaid")) {
+    const { svg } = await mermaid.render("m" + (i++), el.textContent);
+    const div = document.createElement("div"); div.innerHTML = svg; el.replaceWith(div);
+  }
+  document.body.setAttribute("data-ready", "1");
+</script>
+</body>
+</html>
