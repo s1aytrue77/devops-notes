@@ -5,6 +5,7 @@ import { i18n } from "../i18n"
 
 interface Options {
   links: Record<string, string>
+  author?: string
 }
 
 export default ((opts?: Options) => {
@@ -14,8 +15,10 @@ export default ((opts?: Options) => {
     return (
       <footer class={`${displayClass ?? ""}`}>
         <p>
+          {opts?.author ? <>© {year} {opts.author} · </> : null}
           {i18n(cfg.locale).components.footer.createdWith}{" "}
-          <a href="https://quartz.jzhao.xyz/">Quartz v{version}</a> © {year}
+          <a href="https://quartz.jzhao.xyz/">Quartz v{version}</a>
+          {opts?.author ? null : <> © {year}</>}
         </p>
         <ul>
           {Object.entries(links).map(([text, link]) => (

@@ -1,3 +1,138 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// 中文閱讀：行高放寬一點
+article {
+  line-height: 1.8;
+}
+
+// 標題左側加一條主題色線
+article h2 {
+  border-left: 4px solid var(--secondary);
+  padding-left: 0.6rem;
+}
+
+// 表格：表頭上色
+article table th {
+  background: var(--highlight);
+}
+
+// 標籤做成膠囊
+.tags .internal.tag-link {
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+}
+
+// ---------- 首頁 ----------
+article .hero {
+  padding: 1.8rem 1.6rem;
+  margin: 1rem 0 2rem;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #0e7490 0%, #0891b2 55%, #22d3ee 100%);
+  box-shadow: 0 8px 24px rgba(14, 116, 144, 0.25);
+
+  p {
+    margin: 0;
+    color: #fff;
+  }
+  .hero-kicker {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+  }
+  .hero-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin: 0.3rem 0 0.6rem;
+  }
+  .hero-text {
+    opacity: 0.95;
+  }
+}
+
+.roadmap {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem 0.9rem;
+  border-left: 3px solid var(--lightgray);
+
+  li {
+    position: relative;
+    margin: 0 0 0.8rem 1.4rem;
+  }
+  .step {
+    position: absolute;
+    left: -2.4rem;
+    top: 0.6rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--secondary);
+    color: var(--light);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  a {
+    display: block;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    background: var(--highlight);
+    color: var(--dark);
+    transition: transform 0.15s ease;
+  }
+  a:hover {
+    transform: translateX(4px);
+  }
+  strong {
+    display: block;
+    color: var(--secondary);
+  }
+  a > span {
+    font-size: 0.9rem;
+    color: var(--darkgray);
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+a.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem;
+  border: 1px solid var(--lightgray);
+  border-radius: 14px;
+  background: var(--light);
+  color: var(--dark);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--secondary);
+    box-shadow: 0 8px 20px rgba(14, 116, 144, 0.15);
+  }
+  .card-icon {
+    font-size: 1.8rem;
+  }
+  strong {
+    font-size: 1.1rem;
+    color: var(--secondary);
+  }
+  span:last-child {
+    font-size: 0.9rem;
+    color: var(--darkgray);
+  }
+}
