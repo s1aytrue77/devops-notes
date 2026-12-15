@@ -19,7 +19,7 @@ tags:
   <li><span class="step">2</span><a href="./主題/封包分析"><strong>網路封包分析實務</strong><span>10/8、10/19｜用 Wireshark 看 Ping、DNS、FTP、HTTP 的真實封包</span></a></li>
   <li class="todo"><span class="step">3</span><a href="./主題/VMware"><strong>VMware 虛擬化 <em class="badge">待補</em></strong><span>10/12～10/16、11/16</span></a></li>
   <li class="todo"><span class="step">4</span><a href="./主題/Linux-系統管理"><strong>Linux 系統管理 <em class="badge">待補</em></strong><span>10/20～11/6</span></a></li>
-  <li class="todo"><span class="step">5</span><a href="./主題/Shell-Script"><strong>Shell Script <em class="badge">待補</em></strong><span>11/9～11/12</span></a></li>
+  <li><span class="step">5</span><a href="./主題/Shell-Script"><strong>Shell Script</strong><span>11/9～11/12｜bash 變數、判斷、迴圈、函式，到 cron 排程自動化</span></a></li>
   <li class="todo"><span class="step">6</span><a href="./主題/Linux-Server"><strong>Linux Server <em class="badge">待補</em></strong><span>11/13～11/27</span></a></li>
   <li class="todo"><span class="step">7</span><a href="./主題/資安網路技術"><strong>資安網路技術 <em class="badge">待補</em></strong><span>11/17～12/11</span></a></li>
   <li class="todo"><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes <em class="badge">待補</em></strong><span>11/22～12/19</span></a></li>
@@ -44,6 +44,11 @@ tags:
     <strong>封包分析</strong>
     <span>七篇 Wireshark 課程筆記，從過濾語法到 TCP 交握。</span>
   </a>
+  <a class="card" href="./主題/Shell-Script">
+    <span class="card-icon">🐚</span>
+    <strong>Shell Script</strong>
+    <span>六篇 bash 課程筆記，從變數、if、迴圈到 cron 排程。</span>
+  </a>
   <a class="card" href="./主題/DevSecOps">
     <span class="card-icon">🔐</span>
     <strong>DevSecOps</strong>
@@ -55,6 +60,7 @@ tags:
 
 - [[網路基礎/01 網路概論|網路概論課程筆記（共六篇）]]
 - [[封包分析/01 Wireshark 入門|網路封包分析實務課程筆記（共七篇）]]
+- [[Shell Script/01 bash 基礎與變數|Shell Script 課程筆記（共六篇）]]
 - [[devsecops/Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 
