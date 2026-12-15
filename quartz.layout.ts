@@ -42,7 +42,7 @@ export const defaultContentPageLayout: PageLayout = {
     Component.Explorer({
       // 依上課時間排序：課程資料夾與主題頁照課表，其餘放後面；檔案依檔名編號
       sortFn: (a, b) => {
-        const order = ["網路基礎", "封包分析", "vmware", "linux", "shell", "資安", "kubernetes", "kali", "devsecops", "devops", "aws", "gcp", "主題", "文章", "關於"]
+        const order = ["網路基礎", "封包分析", "vmware", "linux-系統管理", "shell", "linux-server", "資安網路", "kubernetes", "kali", "資訊安全", "devsecops", "devops", "aws", "企業雲端", "gcp", "主題", "文章", "關於"]
         // 不要在這裡宣告具名函式：這段會被轉成字串在瀏覽器執行
         const sa = (a.slugSegment || "").toLowerCase()
         const sb = (b.slugSegment || "").toLowerCase()
@@ -86,7 +86,7 @@ export const defaultListPageLayout: PageLayout = {
     Component.Explorer({
       // 依上課時間排序：課程資料夾與主題頁照課表，其餘放後面；檔案依檔名編號
       sortFn: (a, b) => {
-        const order = ["網路基礎", "封包分析", "vmware", "linux", "shell", "資安", "kubernetes", "kali", "devsecops", "devops", "aws", "gcp", "主題", "文章", "關於"]
+        const order = ["網路基礎", "封包分析", "vmware", "linux-系統管理", "shell", "linux-server", "資安網路", "kubernetes", "kali", "資訊安全", "devsecops", "devops", "aws", "企業雲端", "gcp", "主題", "文章", "關於"]
         // 不要在這裡宣告具名函式：這段會被轉成字串在瀏覽器執行
         const sa = (a.slugSegment || "").toLowerCase()
         const sb = (b.slugSegment || "").toLowerCase()

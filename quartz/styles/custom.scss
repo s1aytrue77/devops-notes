@@ -136,3 +136,27 @@ a.card {
     color: var(--darkgray);
   }
 }
+
+// 學習路線：還沒整理的課程
+.roadmap li.todo {
+  .step {
+    background: var(--gray);
+  }
+  a {
+    background: transparent;
+    border: 1px dashed var(--lightgray);
+  }
+  strong {
+    color: var(--darkgray);
+  }
+}
+.roadmap .badge {
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--lightgray);
+  color: var(--darkgray);
+}
