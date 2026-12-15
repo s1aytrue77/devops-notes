@@ -13,10 +13,11 @@ tags:
 ## 學習路線
 
 <ol class="roadmap">
-  <li><span class="step">1</span><a href="./主題/網路基礎"><strong>網路基礎</strong><span>OSI、乙太網路、IP／TCP／UDP、子網路切割、無線網路</span></a></li>
-  <li><span class="step">2</span><a href="./主題/DevSecOps"><strong>DevSecOps</strong><span>開發流程、CI／CD、資安放進每個階段</span></a></li>
-  <li><span class="step">3</span><a href="./devsecops/Git-指令實作紀錄"><strong>Git 與 GitHub</strong><span>把筆記推上 GitHub，自動發布成這個網站</span></a></li>
-  <li><span class="step">4</span><a href="./主題/AWS"><strong>AWS 雲端</strong><span>VPC、EC2、IAM（準備中）</span></a></li>
+  <li><span class="step">1</span><a href="./主題/網路基礎"><strong>網路基礎</strong><span>網路概論課程：OSI、乙太網路、IP／TCP／UDP、子網路切割、無線網路</span></a></li>
+  <li><span class="step">2</span><a href="./主題/封包分析"><strong>封包分析</strong><span>網路封包分析實務：用 Wireshark 看 Ping、DNS、FTP、HTTP 的真實封包</span></a></li>
+  <li><span class="step">3</span><a href="./主題/DevSecOps"><strong>DevSecOps</strong><span>開發流程、CI／CD、資安放進每個階段</span></a></li>
+  <li><span class="step">4</span><a href="./devsecops/Git-指令實作紀錄"><strong>Git 與 GitHub</strong><span>把筆記推上 GitHub，自動發布成這個網站</span></a></li>
+  <li><span class="step">5</span><a href="./主題/AWS"><strong>AWS 雲端</strong><span>VPC、EC2、IAM（準備中）</span></a></li>
 </ol>
 
 ## 主題
@@ -26,6 +27,11 @@ tags:
     <span class="card-icon">🌐</span>
     <strong>網路基礎</strong>
     <span>六篇網路概論課程筆記，從 OSI 七層一路到 Wi-Fi。</span>
+  </a>
+  <a class="card" href="./主題/封包分析">
+    <span class="card-icon">🦈</span>
+    <strong>封包分析</strong>
+    <span>七篇 Wireshark 課程筆記，從過濾語法到 TCP 交握。</span>
   </a>
   <a class="card" href="./主題/DevSecOps">
     <span class="card-icon">🔐</span>
@@ -39,9 +45,10 @@ tags:
   </a>
 </div>
 
-## 最新文章
+## 課程筆記（依上課順序）
 
 - [[網路基礎/01 網路概論|網路概論課程筆記（共六篇）]]
+- [[封包分析/01 Wireshark 入門|網路封包分析實務課程筆記（共七篇）]]
 - [[devsecops/Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 

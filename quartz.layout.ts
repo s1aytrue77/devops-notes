@@ -39,7 +39,27 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer({
+      // 依上課時間排序：課程資料夾與主題頁照課表，其餘放後面；檔案依檔名編號
+      sortFn: (a, b) => {
+        const order = ["網路基礎", "封包分析", "vmware", "linux", "shell", "資安", "kubernetes", "kali", "devsecops", "devops", "aws", "gcp", "主題", "文章", "關於"]
+        // 不要在這裡宣告具名函式：這段會被轉成字串在瀏覽器執行
+        const sa = (a.slugSegment || "").toLowerCase()
+        const sb = (b.slugSegment || "").toLowerCase()
+        let ra = order.length
+        let rb = order.length
+        for (let i = order.length - 1; i >= 0; i--) {
+          if (sa.startsWith(order[i])) ra = i
+          if (sb.startsWith(order[i])) rb = i
+        }
+        if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+        // 檔案只有「主題」資料夾裡的主題頁照課表排，其他檔案照檔名
+        const useRank = a.isFolder || String(a.slug).startsWith("主題/")
+        const d = useRank ? ra - rb : 0
+        if (d !== 0) return d
+        return (a.slugSegment || "").localeCompare(b.slugSegment || "", undefined, { numeric: true, sensitivity: "base" })
+      },
+    }),
   ],
   right: [
     Component.Graph(),
@@ -63,7 +83,27 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer({
+      // 依上課時間排序：課程資料夾與主題頁照課表，其餘放後面；檔案依檔名編號
+      sortFn: (a, b) => {
+        const order = ["網路基礎", "封包分析", "vmware", "linux", "shell", "資安", "kubernetes", "kali", "devsecops", "devops", "aws", "gcp", "主題", "文章", "關於"]
+        // 不要在這裡宣告具名函式：這段會被轉成字串在瀏覽器執行
+        const sa = (a.slugSegment || "").toLowerCase()
+        const sb = (b.slugSegment || "").toLowerCase()
+        let ra = order.length
+        let rb = order.length
+        for (let i = order.length - 1; i >= 0; i--) {
+          if (sa.startsWith(order[i])) ra = i
+          if (sb.startsWith(order[i])) rb = i
+        }
+        if (a.isFolder !== b.isFolder) return a.isFolder ? -1 : 1
+        // 檔案只有「主題」資料夾裡的主題頁照課表排，其他檔案照檔名
+        const useRank = a.isFolder || String(a.slug).startsWith("主題/")
+        const d = useRank ? ra - rb : 0
+        if (d !== 0) return d
+        return (a.slugSegment || "").localeCompare(b.slugSegment || "", undefined, { numeric: true, sensitivity: "base" })
+      },
+    }),
   ],
   right: [],
 }
