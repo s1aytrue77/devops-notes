@@ -17,6 +17,7 @@ tags:
 - [[devsecops/DevSecOps 工具整理|DevSecOps 工具整理]]
 - [[devsecops/Git 指令實作紀錄|Git 指令實作紀錄：把部落格推上 GitHub]]
 - [[devsecops/Git 發布補充說明|Git 發布補充說明：push 前後要檢查的事]]
+- [[devsecops/Git branch 與 PR 觀念|Git branch 與 PR 觀念：草稿紙與正本]]
 
 ## 待寫
 
