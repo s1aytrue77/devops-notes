@@ -9,8 +9,8 @@ export const sharedPageComponents: SharedLayout = {
   footer: Component.Footer({
     author: "CKC102_林聖博",
     links: {
-      "GitHub 原始碼": "https://github.com/s1aytrue77/devops-notes",
-      "RSS 訂閱": "https://s1aytrue77.github.io/devops-notes/index.xml",
+      "GitHub 原始碼": "https://github.com/s1aytrue77/study-blog",
+      "RSS 訂閱": "https://s1aytrue77.github.io/study-blog/index.xml",
     },
   }),
 }

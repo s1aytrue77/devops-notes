@@ -6,6 +6,7 @@ tags:
 
 LLM 每次整理 wiki（更新主題頁、標籤、連結）後，在最上面加一行紀錄。
 
+- 2026-12-16：GitHub repo 改名為 study-blog，網站網址改為 s1aytrue77.github.io/study-blog/（舊網址失效）。
 - 2026-12-16：新增「不小心推出敏感檔的補救」（devsecops 07，含 git show 截圖），加入 DevSecOps 主題頁。
 - 2026-12-16：devsecops 6 篇檔名加上 01～06 編號（照主題頁順序），側邊欄排序與主題頁一致；更新所有連結。
 - 2026-12-16：新增「Git branch 與 PR 觀念」（devsecops），加入 DevSecOps 主題頁，寫作流程 ⑥ 加上連結；寫作流程細修（PR #3）。

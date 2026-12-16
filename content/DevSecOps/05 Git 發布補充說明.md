@@ -25,10 +25,10 @@ git status
 
 push 完會自動觸發 GitHub Actions 建置網站：
 
-1. 打開 https://github.com/s1aytrue77/devops-notes/actions
+1. 打開 https://github.com/s1aytrue77/study-blog/actions
 2. 看最上面那一筆（就是剛剛的 commit）：
    - 黃色圓圈：還在跑，等一下
-   - 綠色勾勾：成功，約 1～2 分鐘後 https://s1aytrue77.github.io/devops-notes/ 就會更新
+   - 綠色勾勾：成功，約 1～2 分鐘後 https://s1aytrue77.github.io/study-blog/ 就會更新
    - 紅色叉叉：失敗，點進去看錯誤訊息，修好後再 commit、push 一次
 
 ## 3. 繳交文件不會被上傳
