@@ -64,4 +64,5 @@ PR #2 最能看出 branch 的好處：草稿寫到一半不要了，整張丟掉
 - [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]]
 - [[devsecops/05 Git 發布補充說明|Git 發布補充說明]]
 - [[關於/寫作流程|寫作流程]]（⑥ 用 branch 與 PR 修改文章）
+- [[devsecops/07 不小心推出敏感檔的補救|下一篇：不小心推出敏感檔的補救]]
 - [[主題/DevSecOps|DevSecOps]]
