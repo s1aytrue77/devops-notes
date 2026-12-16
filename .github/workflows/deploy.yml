@@ -34,8 +34,20 @@ jobs:
         with:
           path: public
 
-  deploy:
+  test:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 檢查每篇文章都有 title 和 date
+        run: |
+          find content -name '*.md' | while read -r f; do
+            grep -q '^title:' "$f" || { echo "缺少 title：$f"; exit 1; }
+            grep -q '^date:' "$f" || { echo "缺少 date：$f"; exit 1; }
+          done
+
+  deploy:
+    needs: test
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
