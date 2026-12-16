@@ -8,7 +8,7 @@ tags:
 draft: false
 ---
 
-> 這篇是 [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]] 的補充。基本的 add、commit、push 和指令意思請看原文，這裡只記原文沒寫到的三件事。
+> 這篇是 [[04 Git 指令實作紀錄|Git 指令實作紀錄]] 的補充。基本的 add、commit、push 和指令意思請看原文，這裡只記原文沒寫到的三件事。
 
 ## 1. 先進到資料夾，再看 git status
 
@@ -39,6 +39,6 @@ push 完會自動觸發 GitHub Actions 建置網站：
 
 ## 相關
 
-- [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄：把部落格推上 GitHub]]
-- [[devsecops/02 CICD 流程|CI／CD 流程]]
+- [[04 Git 指令實作紀錄|Git 指令實作紀錄：把部落格推上 GitHub]]
+- [[02 CICD 流程|CI／CD 流程]]
 - [[關於/寫作流程|寫作流程]]

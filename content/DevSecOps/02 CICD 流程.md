@@ -47,5 +47,5 @@ flowchart TB
 
 ## 相關
 
-- 上一篇：[[devsecops/01 DevSecOps 架構（一）|DevSecOps 架構（一）]]
-- 各階段用到的工具：[[devsecops/03 DevSecOps 工具整理|DevSecOps 工具整理]]
+- 上一篇：[[01 DevSecOps 架構（一）|DevSecOps 架構（一）]]
+- 各階段用到的工具：[[03 DevSecOps 工具整理|DevSecOps 工具整理]]

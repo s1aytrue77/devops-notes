@@ -8,7 +8,7 @@ tags:
 draft: false
 ---
 
-> 這篇是 [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]] 的延伸。實際操作步驟整理在 [[關於/寫作流程|寫作流程]] 的 ⑥，這裡只講觀念。
+> 這篇是 [[04 Git 指令實作紀錄|Git 指令實作紀錄]] 的延伸。實際操作步驟整理在 [[關於/寫作流程|寫作流程]] 的 ⑥，這裡只講觀念。
 
 ## 今天學了什麼
 
@@ -18,7 +18,7 @@ draft: false
 
 ### 1. 一張圖看懂
 
-![[devsecops/images/branch-pr-flow.svg|branch 與 PR 流程圖]]
+![[branch-pr-flow.svg|branch 與 PR 流程圖]]
 
 - 上面那條是 **main**，網站就是從它產生的。
 - 我第一個 PR 的真實紀錄：原本是 `951a886`，兩個 commit 是 `590d95a`、`748e249`，合併點是 `3ec13aa`（用 `git log --oneline --graph` 看得到）。
@@ -61,8 +61,8 @@ PR #2 最能看出 branch 的好處：草稿寫到一半不要了，整張丟掉
 
 ## 相關
 
-- [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]]
-- [[devsecops/05 Git 發布補充說明|Git 發布補充說明]]
+- [[04 Git 指令實作紀錄|Git 指令實作紀錄]]
+- [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[關於/寫作流程|寫作流程]]（⑥ 用 branch 與 PR 修改文章）
-- [[devsecops/07 不小心推出敏感檔的補救|下一篇：不小心推出敏感檔的補救]]
+- [[07 不小心推出敏感檔的補救|下一篇：不小心推出敏感檔的補救]]
 - [[主題/DevSecOps|DevSecOps]]

@@ -25,6 +25,6 @@ flowchart LR
 
 ## 相關
 
-- 下一步：[[devsecops/02 CICD 流程|CI／CD 流程：從開發到正式環境]]
-- 常用工具：[[devsecops/03 DevSecOps 工具整理|DevSecOps 工具整理]]
+- 下一步：[[02 CICD 流程|CI／CD 流程：從開發到正式環境]]
+- 常用工具：[[03 DevSecOps 工具整理|DevSecOps 工具整理]]
 - 主題頁：[[主題/DevSecOps|DevSecOps]]
