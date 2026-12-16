@@ -1,5 +1,6 @@
 ---
 title: Linux Server
+date: 2026-12-15
 tags:
   - 主題
   - Linux

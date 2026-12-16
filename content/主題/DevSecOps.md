@@ -1,5 +1,6 @@
 ---
 title: DevSecOps
+date: 2026-12-14
 tags:
   - 主題
   - DevSecOps

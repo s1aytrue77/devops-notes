@@ -1,5 +1,6 @@
 ---
 title: VMware 虛擬化
+date: 2026-12-15
 tags:
   - 主題
   - VMware
