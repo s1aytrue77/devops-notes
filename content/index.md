@@ -19,7 +19,7 @@ tags:
   <li><span class="step">1</span><a href="./主題/網路基礎"><strong>網路概論</strong><span>10/1 起｜OSI、乙太網路、IP／TCP／UDP、子網路切割、無線網路</span></a></li>
   <li><span class="step">2</span><a href="./主題/封包分析"><strong>網路封包分析實務</strong><span>10/8、10/19｜用 Wireshark 看 Ping、DNS、FTP、HTTP 的真實封包</span></a></li>
   <li class="todo"><span class="step">3</span><a href="./主題/VMware"><strong>VMware 虛擬化 <em class="badge">待補</em></strong><span>10/12～10/16、11/16</span></a></li>
-  <li class="todo"><span class="step">4</span><a href="./主題/Linux-系統管理"><strong>Linux 系統管理 <em class="badge">待補</em></strong><span>10/20～11/6</span></a></li>
+  <li><span class="step">4</span><a href="./主題/Linux-系統管理"><strong>Linux 系統管理</strong><span>10/20～11/6｜檔案操作、網路設定、權限與帳號、磁碟與 LVM、開機流程、cron、SSH、NFS</span></a></li>
   <li><span class="step">5</span><a href="./主題/Shell-Script"><strong>Shell Script</strong><span>11/9～11/12｜bash 變數、判斷、迴圈、函式，到 cron 排程自動化</span></a></li>
   <li class="todo"><span class="step">6</span><a href="./主題/Linux-Server"><strong>Linux Server <em class="badge">待補</em></strong><span>11/13～11/27</span></a></li>
   <li class="todo"><span class="step">7</span><a href="./主題/資安網路技術"><strong>資安網路技術 <em class="badge">待補</em></strong><span>11/17～12/11</span></a></li>
@@ -45,6 +45,11 @@ tags:
     <strong>封包分析</strong>
     <span>七篇 Wireshark 課程筆記，從過濾語法到 TCP 交握。</span>
   </a>
+  <a class="card" href="./主題/Linux-系統管理">
+    <span class="card-icon">🐧</span>
+    <strong>Linux 系統管理</strong>
+    <span>九篇課程筆記，從指令操作、權限帳號到磁碟和網路服務。</span>
+  </a>
   <a class="card" href="./主題/Shell-Script">
     <span class="card-icon">🐚</span>
     <strong>Shell Script</strong>
@@ -61,6 +66,7 @@ tags:
 
 - [[網路基礎/01 網路概論|網路概論課程筆記（共六篇）]]
 - [[封包分析/01 Wireshark 入門|網路封包分析實務課程筆記（共七篇）]]
+- [[Linux 系統管理/01 認識 Linux 與準備實驗環境|Linux 系統管理課程筆記（共九篇）]]
 - [[Shell Script/01 bash 基礎與變數|Shell Script 課程筆記（共六篇）]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
