@@ -76,5 +76,5 @@ git push
 
 ## 相關
 
-- [[devsecops/CICD 流程|CI／CD 流程]]：push 之後由 GitHub Actions 自動建置並部署到 GitHub Pages
-- [[devsecops/DevSecOps 架構（一）|DevSecOps 架構（一）]]
+- [[devsecops/02 CICD 流程|CI／CD 流程]]：push 之後由 GitHub Actions 自動建置並部署到 GitHub Pages
+- [[devsecops/01 DevSecOps 架構（一）|DevSecOps 架構（一）]]
