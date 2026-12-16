@@ -8,7 +8,7 @@ tags:
 draft: false
 ---
 
-> 這篇是 [[devsecops/Git 指令實作紀錄|Git 指令實作紀錄]] 的延伸。實際操作步驟整理在 [[關於/寫作流程|寫作流程]] 的 ⑥，這裡只講觀念。
+> 這篇是 [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]] 的延伸。實際操作步驟整理在 [[關於/寫作流程|寫作流程]] 的 ⑥，這裡只講觀念。
 
 ## 今天學了什麼
 
@@ -61,7 +61,7 @@ PR #2 最能看出 branch 的好處：草稿寫到一半不要了，整張丟掉
 
 ## 相關
 
-- [[devsecops/Git 指令實作紀錄|Git 指令實作紀錄]]
-- [[devsecops/Git 發布補充說明|Git 發布補充說明]]
+- [[devsecops/04 Git 指令實作紀錄|Git 指令實作紀錄]]
+- [[devsecops/05 Git 發布補充說明|Git 發布補充說明]]
 - [[關於/寫作流程|寫作流程]]（⑥ 用 branch 與 PR 修改文章）
 - [[主題/DevSecOps|DevSecOps]]
