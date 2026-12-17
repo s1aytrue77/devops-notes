@@ -58,46 +58,48 @@ flowchart LR
 
 ## 一張圖看懂：容器的九個動作
 
-這張是整門課的「復盤地圖」——圖上只標**動作**（①～⑨），每個動作實際用哪個指令，看下面的對照表。重點是：**動作是通用的**，換成 Podman 等其他工具，動作一樣，只是指令名字不同。
+這張是整門課的「復盤地圖」——圖上只標**動作**（①～⑨），每個動作用哪個指令看下面的對照表。重點：**動作是通用的**，換成 Podman 等工具動作一樣，只是指令名字不同。
+
+> 圖例：**Registry** 是放範本的雲端倉庫（例 Docker Hub）；**Host** 是你的主機（例 Codespace）；**Image** 是唯讀、一層層疊的範本；**compose** 一次管好幾個容器。
 
 ```mermaid
 flowchart LR
-  subgraph REG["映像倉庫 Registry（放範本，例：Docker Hub）"]
+  subgraph REG["映像倉庫 Registry"]
     direction TB
-    r1["nginx:latest"]
-    r2["node:22-slim"]
-    r3["s1aytrue77/study-blog:v2"]
+    r1["nginx"]
+    r2["node"]
+    r3["study-blog:v2"]
   end
 
-  subgraph HOST["主機 Host（例：Codespace、你的電腦）"]
+  subgraph HOST["主機 Host"]
     direction TB
-    DF["建置說明檔 Dockerfile"]
-    subgraph IMG["映像檔 Image（唯讀範本，一層層疊）"]
+    DF["建置說明檔<br/>Dockerfile"]
+    subgraph IMG["映像檔 Image"]
       direction TB
-      i1["部落格程式"] --> i2["套件"] --> i3["Node 環境"] --> i4["作業系統底層"]
+      i1["部落格程式"] --> i2["套件"] --> i3["Node 環境"] --> i4["OS 底層"]
     end
-    subgraph CMP["⑨ 編排檔 compose：一次管好多個容器"]
+    subgraph CMP["⑨ 編排 compose"]
       direction TB
-      CA["容器 A｜可寫層刪掉就消失｜埠 80"]
-      CB["容器 B｜同範本可開很多個，各自獨立"]
+      CA["容器 A<br/>可寫層刪掉就消失<br/>埠 80"]
+      CB["容器 B<br/>同範本可多開<br/>各自獨立"]
     end
-    ENG["容器引擎：拉取、建置、執行、記錄"]
+    ENG["容器引擎"]
   end
 
-  VOL["主機資料夾／資料卷（容器換掉還在）"]
-  USER["使用者／瀏覽器"]
-  ME["你（終端機）"]
+  VOL["主機資料夾<br/>／資料卷"]
+  USER["使用者<br/>瀏覽器"]
+  ME["你<br/>終端機"]
 
-  REG -->|"① 拉取 pull"| IMG
-  IMG -.->|"② 推送 push"| REG
-  DF -->|"③ 建置 build"| IMG
-  IMG -->|"④ 執行 run"| CA
-  IMG -->|"④ 執行 run"| CB
+  REG -->|"① pull 拉取"| IMG
+  IMG -.->|"② push 推送"| REG
+  DF -->|"③ build 建置"| IMG
+  IMG -->|"④ run 執行"| CA
+  IMG -->|"④ run 執行"| CB
   ME -->|"下指令"| ENG
-  ENG -->|"⑤ 停止／啟動／刪除"| CA
-  ENG -->|"⑥ 看紀錄／進入 logs·exec"| CB
-  USER -->|"⑦ 連接埠對應 -p（8080→80）"| CA
-  VOL -->|"⑧ 掛載 -v"| CB
+  ENG -->|"⑤ 停／啟／刪"| CA
+  ENG -->|"⑥ logs·exec"| CB
+  USER -->|"⑦ -p（8080→80）"| CA
+  VOL -->|"⑧ -v 掛載"| CB
 ```
 
 **動作對照（以 Docker 為例）**
