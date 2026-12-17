@@ -21,7 +21,7 @@ tags:
   <li class="todo"><span class="step">3</span><a href="./主題/VMware"><strong>VMware 虛擬化 <em class="badge">待補</em></strong><span>10/12～10/16、11/16</span></a></li>
   <li><span class="step">4</span><a href="./主題/Linux-系統管理"><strong>Linux 系統管理</strong><span>10/20～11/6｜檔案操作、網路設定、權限與帳號、磁碟與 LVM、開機流程、cron、SSH、NFS</span></a></li>
   <li><span class="step">5</span><a href="./主題/Shell-Script"><strong>Shell Script</strong><span>11/9～11/12｜bash 變數、判斷、迴圈、函式，到 cron 排程自動化</span></a></li>
-  <li class="todo"><span class="step">6</span><a href="./主題/Linux-Server"><strong>Linux Server <em class="badge">待補</em></strong><span>11/13～11/27</span></a></li>
+  <li><span class="step">6</span><a href="./主題/Linux-Server"><strong>Linux Server</strong><span>11/13～11/27｜pfSense、DHCP、DNS、Nginx 反向代理、fail2ban、NAS、LibreNMS 監控、備份</span></a></li>
   <li class="todo"><span class="step">7</span><a href="./主題/資安網路技術"><strong>資安網路技術 <em class="badge">待補</em></strong><span>11/17～12/11</span></a></li>
   <li class="todo"><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes <em class="badge">待補</em></strong><span>11/22～12/19</span></a></li>
   <li class="todo"><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux <em class="badge">待補</em></strong><span>11/30</span></a></li>
@@ -55,6 +55,11 @@ tags:
     <strong>Shell Script</strong>
     <span>六篇 bash 課程筆記，從變數、if、迴圈到 cron 排程。</span>
   </a>
+  <a class="card" href="./主題/Linux-Server">
+    <span class="card-icon">🖥️</span>
+    <strong>Linux Server</strong>
+    <span>五篇課程筆記，從防火牆、DNS、網站到監控和備份。</span>
+  </a>
   <a class="card" href="./主題/DevSecOps">
     <span class="card-icon">🔐</span>
     <strong>DevSecOps</strong>
@@ -68,6 +73,7 @@ tags:
 - [[封包分析/01 Wireshark 入門|網路封包分析實務課程筆記（共七篇）]]
 - [[Linux 系統管理/01 認識 Linux 與準備實驗環境|Linux 系統管理課程筆記（共九篇）]]
 - [[Shell Script/01 bash 基礎與變數|Shell Script 課程筆記（共六篇）]]
+- [[Linux Server/01 課程架構與 pfSense 防火牆|Linux Server 課程筆記（共五篇）]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 
