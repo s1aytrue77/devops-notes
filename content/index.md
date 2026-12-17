@@ -26,7 +26,7 @@ tags:
   <li class="todo"><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes <em class="badge">待補</em></strong><span>11/22～12/19</span></a></li>
   <li><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux</strong><span>11/30｜資安觀念、Kali 安裝、資訊蒐集、Scapy 封包、網路攻擊、後門與漏洞、中間人、密碼破解、弱點掃描、個人防護</span></a></li>
   <li class="todo"><span class="step">10</span><a href="./主題/資訊安全實務"><strong>資訊安全實務 <em class="badge">待補</em></strong><span>12/1～12/4</span></a></li>
-  <li><span class="step">11</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作</span></a></li>
+  <li><span class="step">11</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝</span></a></li>
   <li class="todo"><span class="step">12</span><a href="./主題/AWS"><strong>Amazon AWS <em class="badge">待補</em></strong><span>12/18 起</span></a></li>
   <li class="todo"><span class="step">13</span><a href="./主題/企業雲端應用專題"><strong>企業雲端應用專題 <em class="badge">待補</em></strong><span>12/21～1/21</span></a></li>
   <li class="todo"><span class="step">14</span><a href="./主題/GCP-CloudOps"><strong>GCP CloudOps <em class="badge">待補</em></strong><span>1/6～1/13</span></a></li>
