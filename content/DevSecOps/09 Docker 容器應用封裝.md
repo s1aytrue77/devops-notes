@@ -56,6 +56,66 @@ flowchart LR
 | 列容器 | `docker ps` / `docker ps -a` | 容器 |
 | 刪容器 | `docker rm` | 容器 |
 
+## 一張圖看懂：容器的九個動作
+
+這張是整門課的「復盤地圖」——圖上只標**動作**（①～⑨），每個動作實際用哪個指令，看下面的對照表。重點是：**動作是通用的**，換成 Podman 等其他工具，動作一樣，只是指令名字不同。
+
+```mermaid
+flowchart LR
+  subgraph REG["映像倉庫 Registry（放範本，例：Docker Hub）"]
+    direction TB
+    r1["nginx:latest"]
+    r2["node:22-slim"]
+    r3["s1aytrue77/study-blog:v2"]
+  end
+
+  subgraph HOST["主機 Host（例：Codespace、你的電腦）"]
+    direction TB
+    DF["建置說明檔 Dockerfile"]
+    subgraph IMG["映像檔 Image（唯讀範本，一層層疊）"]
+      direction TB
+      i1["部落格程式"] --> i2["套件"] --> i3["Node 環境"] --> i4["作業系統底層"]
+    end
+    subgraph CMP["⑨ 編排檔 compose：一次管好多個容器"]
+      direction TB
+      CA["容器 A｜可寫層刪掉就消失｜埠 80"]
+      CB["容器 B｜同範本可開很多個，各自獨立"]
+    end
+    ENG["容器引擎：拉取、建置、執行、記錄"]
+  end
+
+  VOL["主機資料夾／資料卷（容器換掉還在）"]
+  USER["使用者／瀏覽器"]
+  ME["你（終端機）"]
+
+  REG -->|"① 拉取 pull"| IMG
+  IMG -.->|"② 推送 push"| REG
+  DF -->|"③ 建置 build"| IMG
+  IMG -->|"④ 執行 run"| CA
+  IMG -->|"④ 執行 run"| CB
+  ME -->|"下指令"| ENG
+  ENG -->|"⑤ 停止／啟動／刪除"| CA
+  ENG -->|"⑥ 看紀錄／進入 logs·exec"| CB
+  USER -->|"⑦ 連接埠對應 -p（8080→80）"| CA
+  VOL -->|"⑧ 掛載 -v"| CB
+```
+
+**動作對照（以 Docker 為例）**
+
+| 動作 | 指令 |
+| --- | --- |
+| ① 拉取 | `docker pull` |
+| ② 推送 | `docker push` |
+| ③ 建置 | `docker build` |
+| ④ 執行 | `docker run` |
+| ⑤ 停止／啟動／刪除 | `docker stop / start / rm` |
+| ⑥ 看紀錄／進入 | `docker logs / exec` |
+| ⑦ 連接埠對應 | `docker run -p 8080:80` |
+| ⑧ 掛載 | `docker run -v` |
+| ⑨ 編排 | `docker compose up / down` |
+
+> 下面八段實作，就是把這九個動作一個一個親手打過一次。
+
 ## 實作一：拿現成映像檔、認識經典指令
 
 ```bash
