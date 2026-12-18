@@ -7,6 +7,7 @@ tags:
 
 LLM 每次整理 wiki（更新主題頁、標籤、連結）後，在最上面加一行紀錄。
 
+- 2026-12-18：新增「資安網路技術」系列 8 篇（IOS、Switch 與 Port Security、VLAN／Trunk／單臂路由、靜態路由、RIP 與 OSPF、ACL、NAT、IPSec VPN），每篇含 Mermaid 圖、設定表、踩雷與自我檢測；主題頁改寫，首頁學習路線拿掉「待補」、加卡片與課程清單。講義 PDF 存到 講義/資安網路技術（不上傳）。
 - 2026-12-18：新增 DevSecOps 第 13 篇「Prometheus 服務監控」（1-1～3-2：狀態頁、exporter、抓取設定、rate、兩條告警規則與演練、實際踩到的雷，含 2 張 Mermaid 圖）；加入主題頁、首頁關鍵字。
 - 2026-12-18：第 12 篇開頭加「白板大圖」：依課堂白板重畫三層（Dockerfile→Compose→監控告警）、程式＋Dockerfile→Image、原本 GitHub Pages vs Docker 版對照（3 張 Mermaid＋對照表）。
 - 2026-12-18：第 12 篇補上單元五 5-2、5-3：compose 兩個服務、網路與服務名字（localhost 陷阱）、stop/start 看檢查紀錄、實際踩到的雷，新增 2 張 Mermaid 圖；標題改為「自己打造網站服務：Dockerfile 與 compose」。
