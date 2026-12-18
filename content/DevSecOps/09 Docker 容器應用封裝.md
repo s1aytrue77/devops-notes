@@ -159,6 +159,32 @@ docker exec -it web sh               # 進到「正在跑」的容器裡（提�
 
 `run` 是用映像檔開**新**容器；`exec` 是進到**已經在跑**的容器。兩個合起來就能診斷「是連不進來，還是網站本身有問題」。
 
+## 從主機查看容器、容器的一生
+
+把實作三的指令放回同一張圖：管理者在主機終端機，用 `ps` 查狀態、`logs` 看日誌、`exec` 進到容器裡。
+
+```mermaid
+flowchart LR
+  ADM["管理者<br/>主機終端機"] -->|"docker exec -it web sh"| WEB
+  subgraph DH["Docker 主機"]
+    PS["查狀態<br/>docker ps<br/>（-a 看全部）"] --> WEB["執行中的容器 web<br/>sh → nginx -t"]
+    WEB --> LOG["看日誌<br/>docker logs web"]
+  end
+```
+
+在容器裡打 `exit` 只是離開命令列，**網站照樣在跑**。nginx 用的 Alpine 映像檔通常只有 `sh`、沒有 `bash`，所以是 `exec -it web sh`。
+
+容器的狀態只有三種，指令就是在它們之間切換：
+
+```mermaid
+flowchart LR
+  R["執行中"] -->|"docker stop"| S["已停止"]
+  S -->|"docker start"| R
+  S -->|"docker rm"| X["已移除"]
+```
+
+> 停止後可以再啟動，設定都還在；**移除前先確認需要的資料已另外保存**（或本來就用 `-v` 放在主機）。
+
 ## 實作四：容器會被丟掉，資料要用掛載留住
 
 容器是「用完即丟」的——刪掉重開，裡面改過的東西就沒了。重要資料要放在主機，用 `-v` 掛進去：
@@ -283,5 +309,5 @@ docker compose down         # 一行收工（連自動建的網路也一起刪�
 
 - [[DevSecOps/08 自動上線部落格課程總複習|自動上線部落格課程總複習]]：Git 協作那半邊的整理
 - [[DevSecOps/06 Git branch 與 PR 觀念|Git branch 與 PR 觀念]]：白板上「發 PR → 審查 → 合併 main」的細節
-- [[DevSecOps/02 CICD 流程|CI/CD 流程]]：容器封裝前的「測試→封裝→儲存→發佈」
+- [[DevSecOps/02 CICD 流程|CI／CD 流程]]：容器封裝前的「測試→封裝→儲存→發佈」
 - [[主題/DevSecOps|DevSecOps 主題頁]]

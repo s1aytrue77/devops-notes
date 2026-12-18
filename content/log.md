@@ -7,7 +7,9 @@ tags:
 
 LLM 每次整理 wiki（更新主題頁、標籤、連結）後，在最上面加一行紀錄。
 
+- 2026-12-18：依課堂板書重畫兩張圖：第 10 篇開頭加「從寫程式到上線」總覽圖（Git→Actions 自動測試→建置映像檔→Docker Hub→伺服器容器），第 09 篇加「從主機查看容器、容器的一生」（ps／logs／exec 與 執行中⇄已停止→已移除）。連同第 11 篇今日複習一起發布；修正 wikilink 別名裡的 ASCII 斜線被截斷的問題。
 - 2026-12-17：新增 VMware 虛擬化課程筆記 5 篇（虛擬化概念、Workstation 網路模式、巢狀虛擬化部署 ESXi＋vCenter、vSphere 虛擬網路、vSphere 虛擬儲存），每篇含架構 Mermaid 圖、設定表與自我檢測；講師個資一律不放、私有 IP 改用占位字。更新 VMware 主題頁與首頁學習路線（第 3 關改為已整理、加卡片）。
+- 2026-12-17：新增 DevSecOps 第 11 篇「今日複習：從手動封裝到自動化 CI/CD」（12/17 複習統整：手動→自動大圖、Docker 指令速查、5-1 用自己的檔案講清楚＋「手打指令 vs docker.yml」對照表、今天踩的雷、自我檢測）；加入 DevSecOps 主題頁。
 - 2026-12-17：新增 DevSecOps 第 10 篇「GitHub Actions 自動推送 Docker 映像檔」（Docker 加碼題：web/index.html＋兩行 nginx Dockerfile、test／build／deploy 三個 job 的 workflow，含 2 張 Mermaid 流程圖與實際踩雷）；更新 DevSecOps 主題頁、首頁關鍵字與卡片。
 - 2026-12-17：新增 DevSecOps 第 09 篇「Docker 容器應用封裝：從拉取到交付」（當天上午 Git 多人協作複習＋下午 Docker 跟著打 40 動作的整理，含 5 張 Mermaid 圖與八段實作、npm ci/port 衝突等實際遇到的問題）；更新 DevSecOps 主題頁與首頁學習路線關鍵字。
 - 2026-12-17：新增 Kali Linux 課程筆記 4 篇（DAY 1～4，資安課；掃描／攻擊目標都換成內網練習機或 example.com，講義裡的真人 email、補習班網域都拿掉，筆記只保留原理不放可直接執行的攻擊腳本，並強調僅限授權環境）；更新主題頁、首頁學習路線和卡片。

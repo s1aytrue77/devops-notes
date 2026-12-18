@@ -11,6 +11,30 @@ draft: false
 
 > 這是接在 [[DevSecOps/09 Docker 容器應用封裝|Docker 容器應用封裝]] 後面的加碼題（老師白板出題、沒有講義）。前一篇是「自己手動」`docker build`、`docker push`；這篇把它**自動化**：只要 `git push`，GitHub 就自己幫你測試、打包成映像檔、推上 Docker Hub。這就是常聽到的 **CI/CD**。全程一樣在 **GitHub Codespaces** 裡做。
 
+## 從寫程式到上線（總覽）
+
+先看整條線：程式碼放 **GitHub**、映像檔放 **Docker Hub**，中間由 **GitHub Actions** 自動接起來；伺服器把映像檔拉下來、**啟動成容器**，網站才真的在提供服務。
+
+```mermaid
+flowchart TB
+  DEV["開發者"] --> CODE["本機程式碼"]
+  CODE -->|"git push"| GH[("GitHub")]
+  GH -.->|"git pull"| CODE
+  GH -->|"觸發"| ACT(["GitHub Actions"])
+  ACT --> TEST(["自動測試"])
+  TEST -->|"失敗，回去修正"| CODE
+  TEST -->|"通過"| BUILD["建置映像檔<br/>（照 Dockerfile）"]
+  BUILD -->|"push"| HUB[("Docker Hub")]
+  HUB -->|"pull"| RUN
+  subgraph SRV["伺服器"]
+    RUN["執行中的容器"]
+  end
+  USER["使用者"] --> BR["瀏覽器"]
+  BR -->|"HTTP"| RUN
+```
+
+> 重點兩句：**GitHub 存程式碼，Docker Hub 存建好的映像檔**；測試沒過就停、回去改，不會把壞掉的東西打包出去。
+
 ## 一句話
 
 把「做 Docker 映像檔」這件重複的事交給機器人：你只管寫程式、`git push`，剩下的 **測試 → 打包 → 上傳 → 部署驗證** 由 GitHub Actions 自動跑完。
@@ -30,7 +54,7 @@ flowchart LR
   SRV -->|"瀏覽器"| USER["使用者<br/>看到網頁"]
 ```
 
-左邊你只做一個動作（`git push`），右邊整條線都是自動的。想複習「手動」那一段怎麼打，看 [[DevSecOps/09 Docker 容器應用封裝|Docker 容器應用封裝]]；想看 CI/CD 的概念全貌，看 [[DevSecOps/02 CICD 流程|CI/CD 流程]]。
+左邊你只做一個動作（`git push`），右邊整條線都是自動的。想複習「手動」那一段怎麼打，看 [[DevSecOps/09 Docker 容器應用封裝|Docker 容器應用封裝]]；想看 CI/CD 的概念全貌，看 [[DevSecOps/02 CICD 流程|CI／CD 流程]]。
 
 ## 為什麼要這樣做
 
@@ -189,6 +213,6 @@ curl -I localhost:8082                             # 回 HTTP/1.1 200 OK 就成�
 ## 相關
 
 - [[DevSecOps/09 Docker 容器應用封裝|Docker 容器應用封裝]]：手動版的 `build`／`push`／`run`，這篇把它自動化
-- [[DevSecOps/02 CICD 流程|CI/CD 流程]]：CI/CD 的概念全貌（測試 → 封裝 → 儲存 → 發佈）
+- [[DevSecOps/02 CICD 流程|CI／CD 流程]]：CI/CD 的概念全貌（測試 → 封裝 → 儲存 → 發佈）
 - [[DevSecOps/06 Git branch 與 PR 觀念|Git branch 與 PR 觀念]]：push 之前的協作規矩
 - [[主題/DevSecOps|DevSecOps 主題頁]]
