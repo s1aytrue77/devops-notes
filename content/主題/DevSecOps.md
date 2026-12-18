@@ -24,6 +24,7 @@ tags:
 - [[09 Docker 容器應用封裝|Docker 容器應用封裝：從拉取到交付]]
 - [[10 GitHub Actions 自動推送 Docker 映像檔|GitHub Actions 自動推送 Docker 映像檔：按一次 push，流水線自己跑]]
 - [[11 今日複習 手動封裝到自動化|今日複習：從手動封裝到自動化 CI／CD（12／17）]]
+- [[12 自己寫 Dockerfile 打造網站服務|自己寫 Dockerfile：從一個 FROM 到多階段建置]]
 
 ## 待寫
 
