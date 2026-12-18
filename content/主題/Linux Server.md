@@ -28,7 +28,7 @@ tags:
 
 - [[主題/Linux 系統管理|Linux 系統管理]]：上一門課的基礎（netplan、ssh、cron、rsync、NFS）
 - [[主題/封包分析|封包分析]]：DNS、HTTP、FTP 的封包
-- [[主題/資訊安全實務|資訊安全實務]]：防火牆、IDS／IPS
+- [[主題/Kali Linux|Kali Linux（資訊安全實務）]]：防火牆、IDS／IPS
 - [[主題/VMware|VMware]]：實驗環境
 
 ## 待寫

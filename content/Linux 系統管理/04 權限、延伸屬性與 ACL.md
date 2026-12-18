@@ -163,4 +163,4 @@ restorecon -v /etc/passwd  # 把標籤恢復成預設
 ## 相關
 
 - [[Linux 系統管理/05 帳號、群組與 sudo|帳號、群組與 sudo]]：權限要搭配帳號和群組一起用
-- [[主題/資訊安全實務|資訊安全實務]]
+- [[主題/Kali Linux|Kali Linux（資訊安全實務）]]

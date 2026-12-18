@@ -297,4 +297,4 @@ goaccess -f /var/log/nginx0/access.log --log-format=COMBINED \
 
 - [[封包分析/06 HTTP|HTTP]]：用 Wireshark 看 HTTP 封包
 - [[Shell Script/06 常用指令與排程|常用指令與排程]]：grep、sed、awk 也會用到正規表示式
-- [[主題/資訊安全實務|資訊安全實務]]
+- [[主題/Kali Linux|Kali Linux（資訊安全實務）]]

@@ -23,13 +23,12 @@ tags:
   <li><span class="step">5</span><a href="./主題/Shell-Script"><strong>Shell Script</strong><span>11/9～11/12｜bash 變數、判斷、迴圈、函式，到 cron 排程自動化</span></a></li>
   <li><span class="step">6</span><a href="./主題/Linux-Server"><strong>Linux Server</strong><span>11/13～11/27｜pfSense、DHCP、DNS、Nginx 反向代理、fail2ban、NAS、LibreNMS 監控、備份</span></a></li>
   <li><span class="step">7</span><a href="./主題/資安網路技術"><strong>資安網路技術</strong><span>11/17～11/20、12/7～12/11｜Cisco IOS、交換器、VLAN 與 Trunk、靜態路由、RIP／OSPF、ACL、NAT、IPSec VPN</span></a></li>
-  <li class="todo"><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes <em class="badge">待補</em></strong><span>11/22～12/19</span></a></li>
-  <li><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux</strong><span>11/30｜資安觀念、Kali 安裝、資訊蒐集、Scapy 封包、網路攻擊、後門與漏洞、中間人、密碼破解、弱點掃描、個人防護</span></a></li>
-  <li class="todo"><span class="step">10</span><a href="./主題/資訊安全實務"><strong>資訊安全實務 <em class="badge">待補</em></strong><span>12/1～12/4</span></a></li>
-  <li><span class="step">11</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝、GitHub Actions 自動化、Prometheus 監控</span></a></li>
-  <li class="todo"><span class="step">12</span><a href="./主題/AWS"><strong>Amazon AWS <em class="badge">待補</em></strong><span>12/18 起</span></a></li>
-  <li class="todo"><span class="step">13</span><a href="./主題/企業雲端應用專題"><strong>企業雲端應用專題 <em class="badge">待補</em></strong><span>12/21～1/21</span></a></li>
-  <li class="todo"><span class="step">14</span><a href="./主題/GCP-CloudOps"><strong>GCP CloudOps <em class="badge">待補</em></strong><span>1/6～1/13</span></a></li>
+  <li><span class="step">8</span><a href="./主題/Kubernetes"><strong>Kubernetes</strong><span>11/22～12/19｜容器觀念、K8s 架構、containerd、kubeadm 裝叢集、Pod、Deployment 與調度、Service、ConfigMap／Secret、WordPress 實作</span></a></li>
+  <li><span class="step">9</span><a href="./主題/Kali-Linux"><strong>Kali Linux（資訊安全實務）</strong><span>11/30～12/4｜資安觀念、Kali 安裝、資訊蒐集、Scapy 封包、網路攻擊、後門與漏洞、中間人、密碼破解、弱點掃描、個人防護</span></a></li>
+  <li><span class="step">10</span><a href="./主題/DevSecOps"><strong>DevOps</strong><span>12/14 起｜DevSecOps 架構、CI／CD、Git 與 GitHub 實作、Docker 容器應用封裝、GitHub Actions 自動化、Prometheus 監控</span></a></li>
+  <li class="todo"><span class="step">11</span><a href="./主題/AWS"><strong>Amazon AWS <em class="badge">待補</em></strong><span>12/18 起</span></a></li>
+  <li class="todo"><span class="step">12</span><a href="./主題/企業雲端應用專題"><strong>企業雲端應用專題 <em class="badge">待補</em></strong><span>12/21～1/21</span></a></li>
+  <li class="todo"><span class="step">13</span><a href="./主題/GCP-CloudOps"><strong>GCP CloudOps <em class="badge">待補</em></strong><span>1/6～1/13</span></a></li>
 </ol>
 
 ## 已整理的主題
@@ -65,6 +64,11 @@ tags:
     <strong>Kali Linux</strong>
     <span>四篇資安課程筆記，從資訊蒐集、封包攻擊到密碼破解與個人防護。</span>
   </a>
+  <a class="card" href="./主題/Kubernetes">
+    <span class="card-icon">☸️</span>
+    <strong>Kubernetes</strong>
+    <span>八篇 K8s 課程筆記，從容器觀念、叢集架構與安裝，到 Deployment、Service 和 WordPress 實作。</span>
+  </a>
   <a class="card" href="./主題/DevSecOps">
     <span class="card-icon">🔐</span>
     <strong>DevSecOps</strong>
@@ -90,6 +94,7 @@ tags:
 - [[Shell Script/01 bash 基礎與變數|Shell Script 課程筆記（共六篇）]]
 - [[Linux Server/01 課程架構與 pfSense 防火牆|Linux Server 課程筆記（共五篇）]]
 - [[資安網路技術/01 Cisco IOS 基本操作與管理|資安網路技術課程筆記（共八篇）]]
+- [[Kubernetes/01 從虛擬機到容器|Kubernetes 課程筆記（共八篇）]]
 - [[VMware/01 虛擬化與 vSphere 概論|VMware 虛擬化課程筆記（共五篇）]]
 - [[Kali Linux/01 資安入門、Kali 安裝與資訊蒐集|Kali Linux 課程筆記（共四篇）]]
 - [[05 Git 發布補充說明|Git 發布補充說明]]
