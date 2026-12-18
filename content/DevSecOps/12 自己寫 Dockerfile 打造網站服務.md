@@ -10,6 +10,52 @@ draft: false
 
 > Docker 課單元五（5-1～5-3）。前面都是拿現成的映像檔、或照著別人的 Dockerfile 建；這次**從零自己寫一份**，做出專門的網站服務（有讓程式確認「網站還活著」的檢查網址），再用 compose 加一個自動檢查的服務，讓兩個容器**用名字找到對方**。
 
+## 白板大圖：這個單元在做什麼
+
+課堂白板重畫。整個單元分三層，就是 5-1 到 5-3 的順序：
+
+```mermaid
+flowchart LR
+  L1["① Dockerfile<br/>做映像檔的說明書<br/>（5-1）"] --> L2["② Docker Compose<br/>多個服務一起管<br/>（5-3 web＋checker）"] --> L3["③ 監控告警<br/>checker 盯著網站<br/>（000／200）"]
+```
+
+先記住一件事：**程式＋Dockerfile，交給 Build，就會做出映像檔**。
+
+```mermaid
+flowchart LR
+  P["程式"] --> B["Build"]
+  DF["Dockerfile<br/>（說明書）"] --> B
+  B --> I["Docker Image"]
+```
+
+拿自己的部落格來比，原本的做法和今天的做法差在最後交出去的東西：
+
+**原本：GitHub Pages**（交出去的是一包網頁檔）
+
+```mermaid
+flowchart LR
+  M1["md 文章"] --> B1["Build<br/>md → html"] --> F1["網頁資料夾"] --> GP["GitHub Pages"]
+  R1["讀者"] -->|"連進來看"| GP
+```
+
+**今天：Docker 版**（交出去的是映像檔）
+
+```mermaid
+flowchart LR
+  M2["md 文章"] --> B2["Build"]
+  D2["Dockerfile<br/>FROM nginx<br/>COPY 網頁"] --> B2
+  B2 --> I2["Image"] -->|"push"| HUB["Docker Hub"] -->|"pull"| SV["Server<br/>跑成容器"]
+  R2["使用者"] -->|"連進來看"| SV
+```
+
+| | 原本 | Docker 版 |
+| --- | --- | --- |
+| 交出去的東西 | 一包網頁檔 | 裝好 nginx＋網頁的映像檔 |
+| 放在哪 | GitHub Pages | Docker Hub → 任何一台 Server |
+| 好處 | 簡單、免費 | 哪台主機都能跑，環境一模一樣 |
+
+> Java、Python 這些程式一樣要先 Build，道理相同：先有 Dockerfile 才有 Image；服務一多就用 Compose 一起管；再加一個服務盯著網站，就是監控告警。
+
 ## 目標
 
 要一包「nginx＋自己的設定＋部落格」的映像檔，而且：
