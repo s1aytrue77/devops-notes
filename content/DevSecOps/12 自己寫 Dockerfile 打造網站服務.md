@@ -1,5 +1,5 @@
 ---
-title: 自己寫 Dockerfile：從一個 FROM 到多階段建置
+title: 自己打造網站服務：Dockerfile 與 compose
 date: 2026-12-18
 tags:
   - DevSecOps
@@ -8,7 +8,7 @@ tags:
 draft: false
 ---
 
-> Docker 課單元五的 5-1。前面都是拿現成的映像檔、或照著別人的 Dockerfile 建；這次**從零自己寫一份**，做出專門的網站服務：除了放部落格，還要有一個讓程式確認「網站還活著」的檢查網址。
+> Docker 課單元五（5-1～5-3）。前面都是拿現成的映像檔、或照著別人的 Dockerfile 建；這次**從零自己寫一份**，做出專門的網站服務（有讓程式確認「網站還活著」的檢查網址），再用 compose 加一個自動檢查的服務，讓兩個容器**用名字找到對方**。
 
 ## 目標
 
@@ -151,9 +151,86 @@ docker run -d --name my-web -p 8080:80 my-web:v2
 - **`docker run` 說名字已經被用了**：前一版容器還在，先 `docker rm -f`。
 - **`npm ci` 失敗**：lock 檔跟 `package.json` 對不上時 `npm ci` 會直接失敗，[[DevSecOps/09 Docker 容器應用封裝|第 09 篇]]遇過，改用 `npm install` 可以過。
 
-## 接下來
+## 讓多個服務一起運作：compose 與服務名字
 
-5-2、5-3 要把這個網站服務和一個「每 10 秒自動檢查 `/healthz`」的服務寫進同一份 compose，讓兩個容器用**服務名字**找到對方，做完再補進來。
+網站做好了，再加一個「每 10 秒自動檢查 `/healthz`」的服務，網站一掛就看得出來。兩個服務寫進同一份編排檔，一起開、一起收。
+
+### 先看地圖：誰在哪、怎麼找到對方
+
+```mermaid
+flowchart LR
+  BR["瀏覽器／終端機"] -->|"主機的 8080"| WEB
+  subgraph NET["網路 mysite_default"]
+    WEB["my-web<br/>容器自己的 80"]
+    CHK["checker<br/>每 10 秒 curl"]
+    CHK -->|"用服務名字 my-web ✅"| WEB
+    CHK -.->|"localhost:8080 ❌"| SELF["繞回 checker 自己<br/>找不到網站"]
+  end
+```
+
+- **主機的門**：瀏覽器從主機的 8080 進來，再轉到網站容器的 80。
+- **同一份編排檔 → 同一個網路**：專案叫 `mysite`，網路就叫 `mysite_default`。
+- **localhost 的陷阱**：在容器裡打 `localhost`，指的是**那個容器自己**，不是網站、也不是主機。
+- **用服務名字找**：同一個網路上直接寫服務名字，Docker 會把名字對到那個容器，連的是它自己的 80。
+
+### 編排檔（compose.site.yaml，放在專案最外層）
+
+```yaml
+name: mysite
+services:
+  my-web:
+    container_name: my-web
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "8080:80"
+  checker:
+    container_name: checker
+    image: curlimages/curl
+    command: sh -c 'while true; do curl -s -o /dev/null -w "%{http_code}\n" http://my-web/healthz; sleep 10; done'
+```
+
+| 欄位 | 做什麼 |
+| --- | --- |
+| `name` | 這組服務的專案名稱，網路會叫「名稱_default」 |
+| `container_name` | 容器直接叫這個名字，不會變成 `mysite-my-web-1` |
+| `build`（`context`／`dockerfile`） | 等於 `docker build` 的 `.` 和 `-f` |
+| `image` | 直接用現成映像檔，不用自己建 |
+| `command` | 容器啟動後一直做的事 |
+| `ports` | 主機的門接到容器的門 |
+
+### 指令與實際看到的結果
+
+```bash
+docker compose -f compose.site.yaml up -d          # 一起開（第一次會先建置 my-web）
+docker compose -f compose.site.yaml ps             # 兩個都在跑
+docker compose -f compose.site.yaml logs checker   # 每 10 秒一行狀態碼
+docker network ls                                  # 看得到 mysite_default
+docker compose -f compose.site.yaml stop my-web    # 停掉網站
+docker compose -f compose.site.yaml start my-web   # 再開回來
+docker compose -f compose.site.yaml down           # 兩個容器＋網路一起收
+```
+
+```mermaid
+flowchart LR
+  A["網址寫 localhost:8080<br/>紀錄全是 000"] -->|"改成服務名字<br/>再 up -d"| B["紀錄變 200"]
+  B -->|"stop my-web"| C["變回 000<br/>十幾秒內就發現"]
+  C -->|"start my-web"| B
+```
+
+- 改了編排檔要**存檔再 `up -d` 一次**，只會重開有改到的服務，網站照樣在跑。
+- `-f` 指定用哪一份編排檔；不加就會用寫作用的 `compose.yaml`，兩份互不影響。
+- `down` 時 checker 要等大約 10 秒才停，正常。
+
+### 我實際踩到的雷
+
+- **編排檔放錯地方**：不小心放進 `.github/workflows/`。它要放在專案最外層，`-f compose.site.yaml` 才找得到。
+- **YAML 縮排錯**：YAML 靠空格決定層級，兩個服務要對齊在 `services:` 底下，而且不能用 Tab。
+- **改到舊的那一份**：編輯器開的是舊路徑的檔案。改之前先看分頁上方的路徑，確認是真正要跑的那份。
+- **紀錄一直是 `000`**：網址寫成 `localhost` 或主機的 8080。同一份編排檔的服務要用**服務名字**找對方。
+
+> 監控找錯地方會一直假警報，比沒有監控還誤事。
 
 ## 相關
 
