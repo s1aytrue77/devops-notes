@@ -3,6 +3,8 @@ title: 資安入門、Kali 安裝與資訊蒐集
 date: 2026-12-17
 tags:
   - 資安
+  - Kali
+  - 滲透測試
   - 網工班
 draft: false
 ---

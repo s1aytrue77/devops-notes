@@ -3,6 +3,8 @@ title: PAM、Shell、連結與網路工具
 date: 2026-12-16
 tags:
   - Linux
+  - 網路
+  - 指令
   - 網工班
 draft: false
 ---

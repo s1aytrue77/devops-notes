@@ -3,6 +3,7 @@ title: 認識 Linux 與準備實驗環境
 date: 2026-12-16
 tags:
   - Linux
+  - 虛擬化
   - 網工班
 draft: false
 ---

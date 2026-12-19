@@ -3,6 +3,7 @@ title: 磁碟、檔案系統與 LVM
 date: 2026-12-16
 tags:
   - Linux
+  - 儲存
   - 網工班
 draft: false
 ---

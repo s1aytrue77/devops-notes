@@ -4,6 +4,7 @@ date: 2026-12-14
 tags:
   - DevSecOps
   - Git
+  - CI-CD
   - 網工班
 draft: false
 ---

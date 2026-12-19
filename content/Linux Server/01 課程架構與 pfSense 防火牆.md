@@ -3,6 +3,8 @@ title: 課程架構與 pfSense 防火牆
 date: 2026-12-17
 tags:
   - Linux
+  - 防火牆
+  - pfSense
   - 網工班
 draft: false
 ---

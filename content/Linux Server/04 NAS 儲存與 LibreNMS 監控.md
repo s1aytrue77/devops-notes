@@ -3,6 +3,8 @@ title: NAS 儲存與 LibreNMS 監控
 date: 2026-12-17
 tags:
   - Linux
+  - 儲存
+  - 監控
   - 網工班
 draft: false
 ---

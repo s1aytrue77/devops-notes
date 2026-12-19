@@ -11,6 +11,51 @@ tags:
   <p class="hero-text">我是網工班的學員，這裡記錄我每天上課學到的網路、雲端與 DevOps 知識。每篇都是自己讀完講義後重新整理的重點，配上流程圖和實際操作過的指令。</p>
 </div>
 
+## 學習地圖
+
+從一條網路線開始，一站一站走到雲端。每一站都用得到前一站學的東西，點課名可以直接看筆記。
+
+<div class="learning-map">
+  <div class="stage">
+    <span class="stage-no">第 1 站</span>
+    <strong>網路打底</strong>
+    <span class="stage-goal">看懂電腦之間怎麼溝通</span>
+    <a href="./主題/網路基礎">網路概論</a>
+    <a href="./主題/封包分析">封包分析</a>
+  </div>
+  <div class="stage">
+    <span class="stage-no">第 2 站</span>
+    <strong>系統與伺服器</strong>
+    <span class="stage-goal">把主機架起來、管得動</span>
+    <a href="./主題/VMware">VMware 虛擬化</a>
+    <a href="./主題/Linux-系統管理">Linux 系統管理</a>
+    <a href="./主題/Shell-Script">Shell Script</a>
+    <a href="./主題/Linux-Server">Linux Server</a>
+  </div>
+  <div class="stage">
+    <span class="stage-no">第 3 站</span>
+    <strong>企業網路與資安</strong>
+    <span class="stage-goal">連得通，也守得住</span>
+    <a href="./主題/資安網路技術">資安網路技術</a>
+    <a href="./主題/Kali-Linux">Kali Linux</a>
+  </div>
+  <div class="stage">
+    <span class="stage-no">第 4 站</span>
+    <strong>容器與自動化</strong>
+    <span class="stage-goal">打包、自動上線、監控</span>
+    <a href="./主題/Kubernetes">Kubernetes</a>
+    <a href="./主題/DevSecOps">Docker、CI／CD、監控</a>
+  </div>
+  <div class="stage todo">
+    <span class="stage-no">第 5 站</span>
+    <strong>雲端與專題</strong>
+    <span class="stage-goal">搬上雲端，做出作品</span>
+    <a href="./主題/AWS">Amazon AWS</a>
+    <a href="./主題/企業雲端應用專題">企業雲端應用專題</a>
+    <a href="./主題/GCP-CloudOps">GCP CloudOps</a>
+  </div>
+</div>
+
 ## 學習路線
 
 依上課時間由上往下排列，日期依課表推估。標「待補」的課程還沒整理筆記。
@@ -100,8 +145,26 @@ tags:
 - [[05 Git 發布補充說明|Git 發布補充說明]]
 - [[網工班學習歷程|開始寫學習歷程]]
 
+## 用標籤找筆記
+
+<div class="tag-cloud">
+  <a href="./tags/Linux">#Linux</a>
+  <a href="./tags/Docker">#Docker</a>
+  <a href="./tags/Kubernetes">#Kubernetes</a>
+  <a href="./tags/Cisco">#Cisco</a>
+  <a href="./tags/資安">#資安</a>
+  <a href="./tags/CI-CD">#CI-CD</a>
+  <a href="./tags/Git">#Git</a>
+  <a href="./tags/Wireshark">#Wireshark</a>
+  <a href="./tags/VMware">#VMware</a>
+  <a href="./tags/Shell">#Shell</a>
+  <a href="./tags/監控">#監控</a>
+  <a href="./tags/防火牆">#防火牆</a>
+</div>
+
 ## 關於這個網站
 
+- [[關於/關於我|關於我：從電競選手到系統工程師]]
 - [[關於/寫作流程|我怎麼寫、審查和發布文章]]
 - 想看所有標籤：到 [[tags|標籤總覽]]，或點文章上方的標籤
 - 右側的「圖譜」可以看到文章之間怎麼互相連結

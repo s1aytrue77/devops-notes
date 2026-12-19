@@ -160,3 +160,58 @@ a.card {
   background: var(--lightgray);
   color: var(--darkgray);
 }
+
+// ---------- 首頁：學習地圖 ----------
+.learning-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem;
+    border: 1px solid var(--lightgray);
+    border-top: 4px solid var(--secondary);
+    border-radius: 12px;
+  }
+  .stage-no {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--secondary);
+  }
+  strong {
+    font-size: 1.1rem;
+    color: var(--dark);
+  }
+  .stage-goal {
+    font-size: 0.9rem;
+    color: var(--darkgray);
+    margin-bottom: 0.3rem;
+  }
+  a {
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: var(--highlight);
+  }
+  .stage.todo {
+    border-style: dashed;
+    border-top: 4px dashed var(--gray);
+  }
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+
+  a {
+    padding: 0.15rem 0.8rem;
+    border-radius: 999px;
+    background: var(--highlight);
+  }
+}

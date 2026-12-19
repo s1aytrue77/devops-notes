@@ -3,6 +3,7 @@ title: 權限、延伸屬性與 ACL
 date: 2026-12-16
 tags:
   - Linux
+  - 權限
   - 網工班
 draft: false
 ---

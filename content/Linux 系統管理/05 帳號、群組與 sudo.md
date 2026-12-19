@@ -3,6 +3,8 @@ title: 帳號、群組與 sudo
 date: 2026-12-16
 tags:
   - Linux
+  - 帳號
+  - 權限
   - 網工班
 draft: false
 ---

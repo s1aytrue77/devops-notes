@@ -3,6 +3,7 @@ title: Service、ConfigMap 與 Secret
 date: 2026-12-18
 tags:
   - Kubernetes
+  - YAML
   - 網工班
 draft: false
 ---

@@ -3,7 +3,7 @@ title: CI/CD 流程：從開發到正式環境
 date: 2026-12-14
 tags:
   - DevSecOps
-  - CICD
+  - CI-CD
   - 網工班
 draft: false
 ---

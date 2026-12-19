@@ -3,7 +3,7 @@ title: DevSecOps 工具整理
 date: 2026-12-14
 tags:
   - DevSecOps
-  - CICD
+  - CI-CD
   - 工具
   - 網工班
 draft: false

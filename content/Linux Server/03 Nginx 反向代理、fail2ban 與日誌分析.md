@@ -3,6 +3,8 @@ title: Nginx 反向代理、fail2ban 與日誌分析
 date: 2026-12-17
 tags:
   - Linux
+  - Nginx
+  - 資安
   - 網工班
 draft: false
 ---

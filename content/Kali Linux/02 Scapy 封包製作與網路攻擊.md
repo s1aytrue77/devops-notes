@@ -3,6 +3,9 @@ title: Scapy 封包製作與網路攻擊
 date: 2026-12-17
 tags:
   - 資安
+  - Kali
+  - Scapy
+  - 網路
   - 網工班
 draft: false
 ---

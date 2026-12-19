@@ -4,6 +4,7 @@ date: 2026-12-15
 tags:
   - Linux
   - Shell
+  - 指令
   - 網工班
 draft: false
 ---

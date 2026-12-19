@@ -4,6 +4,8 @@ date: 2026-12-18
 tags:
   - DevSecOps
   - Docker
+  - 實作
+  - Nginx
   - 網工班
 draft: false
 ---

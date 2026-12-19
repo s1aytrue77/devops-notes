@@ -3,6 +3,7 @@ title: Deployment 與 Pod 調度：滾動更新、親和性、污點
 date: 2026-12-18
 tags:
   - Kubernetes
+  - YAML
   - 網工班
 draft: false
 ---

@@ -4,6 +4,7 @@ date: 2026-12-18
 tags:
   - Kubernetes
   - Vagrant
+  - 實作
   - 網工班
 draft: false
 ---

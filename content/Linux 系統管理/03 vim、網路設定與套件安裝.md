@@ -3,6 +3,8 @@ title: vim、網路設定與套件安裝
 date: 2026-12-16
 tags:
   - Linux
+  - vim
+  - 網路
   - 網工班
 draft: false
 ---

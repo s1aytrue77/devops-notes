@@ -4,6 +4,8 @@ date: 2026-12-14
 tags:
   - DevSecOps
   - Git
+  - GitHub
+  - 指令
   - 網工班
 draft: false
 ---

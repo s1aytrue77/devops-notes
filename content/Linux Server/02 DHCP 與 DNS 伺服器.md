@@ -3,6 +3,8 @@ title: DHCP 與 DNS 伺服器
 date: 2026-12-17
 tags:
   - Linux
+  - DHCP
+  - DNS
   - 網工班
 draft: false
 ---

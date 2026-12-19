@@ -1,11 +1,42 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 
+// Giscus 留言：categoryId 留空時不顯示留言區
+// 取得方式：repo 開啟 Discussions 並安裝 giscus app 後，到 https://giscus.app 查
+const giscusCategoryId = ""
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: giscusCategoryId
+    ? [
+        Component.ConditionalRender({
+          component: Component.Comments({
+            provider: "giscus",
+            options: {
+              repo: "s1aytrue77/study-blog",
+              repoId: "R_kgDOWSu54A",
+              category: "Announcements",
+              categoryId: giscusCategoryId,
+              mapping: "title",
+              lang: "zh-TW",
+            },
+          }),
+          // 只有文章顯示留言，首頁、整理紀錄、主題頁、資料夾與標籤列表不顯示
+          condition: (page) => {
+            const slug = page.fileData.slug ?? ""
+            return (
+              slug !== "index" &&
+              slug !== "log" &&
+              !slug.endsWith("/index") &&
+              !slug.startsWith("tags/") &&
+              !slug.startsWith("主題/")
+            )
+          },
+        }),
+      ]
+    : [],
   footer: Component.Footer({
     author: "CKC102_林聖博",
     links: {

@@ -5,6 +5,7 @@ tags:
   - 資安網路技術
   - Cisco
   - 資安
+  - 防火牆
   - 網工班
 draft: false
 ---

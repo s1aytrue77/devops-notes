@@ -3,6 +3,7 @@ title: Pod 與資源物件：YAML、探針、Label、Namespace
 date: 2026-12-18
 tags:
   - Kubernetes
+  - YAML
   - 網工班
 draft: false
 ---
