@@ -8,7 +8,7 @@ tags:
 <div class="hero">
   <p class="hero-kicker">CKC102_林聖博 的學習筆記</p>
   <p class="hero-title">從網路基礎走到雲端與 DevOps</p>
-  <p class="hero-text">我是網工班的學員，這裡記錄我每天上課學到的網路、雲端與 DevOps 知識。每篇都是自己讀完講義後重新整理的重點，配上流程圖和實際操作過的指令。</p>
+  <p class="hero-text">網工班學習紀錄：從網路基礎、Linux 到 Docker、CI/CD 與雲端。每篇都是讀完講義後自己重新整理的重點，附流程圖和親手操作過的指令。</p>
 </div>
 
 ## 學習地圖
