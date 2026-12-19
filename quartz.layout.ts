@@ -3,7 +3,7 @@ import * as Component from "./quartz/components"
 
 // Giscus 留言：categoryId 留空時不顯示留言區
 // 取得方式：repo 開啟 Discussions 並安裝 giscus app 後，到 https://giscus.app 查
-const giscusCategoryId = "DIC_kwDOWSu54M4DN2lr"
+const giscusCategoryId = ""
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
